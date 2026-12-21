@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STUDY ORBIT</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #070b14;
+      color: #ffffff;
+      padding: 24px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: #0f172a;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 36px 28px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #38bdf8;
+      background: rgba(56, 189, 248, 0.12);
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: #94a3b8;
+      font-size: 15px;
+      line-height: 1.5;
+      margin-bottom: 28px;
+    }
+
+    .tap-btn {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 16px 22px;
+      font-size: 17px;
+      font-weight: 700;
+      color: #061018;
+      background: linear-gradient(135deg, #38bdf8, #22d3ee);
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      box-shadow: 0 10px 25px rgba(34, 211, 238, 0.28);
+    }
+
+    .tap-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 30px rgba(34, 211, 238, 0.36);
+    }
+
+    .tap-btn:active {
+      transform: translateY(0);
+    }
+
+    .sub-link {
+      display: inline-block;
+      margin-top: 16px;
+      font-size: 13px;
+      color: #94a3b8;
+      text-decoration: none;
+    }
+
+    .sub-link:hover {
+      color: #e2e8f0;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="badge">Learning Portal</div>
+    <h1>STUDY ORBIT</h1>
+    <p>Start karne ke liye neeche diye gaye button par tap karein.</p>
+
+    <button id="tapToStartBtn" class="tap-btn" type="button">
+      ▶ TAP TO START
+    </button>
+
+    <a
+      class="sub-link"
+      href="https://studyhulk.ai.studio/study/batches?section=vidyagram"
+      rel="noopener noreferrer"
+    >
+      Direct Link: Vidyagram Batches
+    </a>
+  </main>
+
+  <script>
+    const TARGET_URL = "https://studyhulk.ai.studio/study/batches?section=vidyagram";
+    const tapToStartBtn = document.getElementById("tapToStartBtn");
+
+    tapToStartBtn.addEventListener("click", () => {
+      tapToStartBtn.disabled = true;
+      tapToStartBtn.textContent = "Redirecting...";
+      window.location.assign(TARGET_URL);
+
+      // Agar new tab mein kholna ho toh upar wali line hata kar yeh use karein:
+      // window.open(TARGET_URL, "_blank", "noopener,noreferrer");
+    });
+  </script>
+</body>
+</html>
